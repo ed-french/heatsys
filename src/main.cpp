@@ -439,8 +439,9 @@ void setup()
     pinMode(PIN_HEAT_BUTTON,INPUT_PULLUP);
 
     // Set up the valve pins
-    pinMode(PIN_HW_VALVE_OPEN,INPUT_PULLDOWN);
-    pinMode(PIN_RAD_VALVE_OPEN,INPUT_PULLDOWN);
+    // Valve switches pull the pin to GND when the valve is open (active low)
+    pinMode(PIN_HW_VALVE_OPEN,INPUT_PULLUP);
+    pinMode(PIN_RAD_VALVE_OPEN,INPUT_PULLUP);
     pinMode(PIN_OIL_FLOW,INPUT_PULLDOWN);
 
 
@@ -494,8 +495,8 @@ void loop()
         next_temperature_time=millis()+TEMP_INTERVAL_S*1000;
 
         // Sample the valve open states
-        system_state.hw_valve_open=digitalRead(PIN_HW_VALVE_OPEN);
-        system_state.rad_valve_open=digitalRead(PIN_RAD_VALVE_OPEN);
+        system_state.hw_valve_open=(digitalRead(PIN_HW_VALVE_OPEN)==LOW);
+        system_state.rad_valve_open=(digitalRead(PIN_RAD_VALVE_OPEN)==LOW);
         system_state.oil_flowing=digitalRead(PIN_OIL_FLOW);
         Serial.printf("hw_valve_open = %d, rad_valve_open = %d\n",system_state.hw_valve_open,system_state.rad_valve_open);
         Serial.printf("oil_flowing = %d\n",system_state.oil_flowing);
